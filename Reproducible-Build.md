@@ -1,0 +1,24 @@
+It's possible to reproducibly build cronosd binaries locally using nix.
+
+## Build Matrix
+
+- network type
+  - mainnet (default)
+  - testnet
+- db backend
+  - rocksdb (default)
+  - goleveldb
+- build type
+  - normal nix package (default)
+  - re-distributable bundle
+  - re-distributable tarball
+
+The package name is constructed by joining the above properties with seperator `-`, omitting the default one, for example:
+- `cronosd` means mainnet rocksdb nix package.
+- `cronosd-tarball` means mainnet rocksdb re-distributable tarball.
+- `cronosd-testnet-goleveldb-tarball` means testnet goleveldb re-distributable tarball.
+
+The nix flake url is: `github:crypto-org-chain/cronos/$TAG_NAME#$PACKAGE_NAME`, just replace the `$TAG_NAME` and `$PACKAGE_NAME` to the one you needed, for example, the command to build a `v0.7.0` rocksdb mainnet re-distributable tarball is:
+```
+$ nix build github:crypto-org-chain/cronos/v0.7.0#cronosd-tarball
+```
