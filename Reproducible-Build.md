@@ -1,5 +1,13 @@
 It's possible to reproducibly build cronosd binaries locally using nix.
 
+## Prerequisite
+
+- Install nix, follow the instructions here: https://nixos.org/download.html
+- Install cachix and enable cronos binary cache:
+  ```
+  $ nix-env -iA cachix -f https://cachix.org/api/v1/install
+  $ cachix use cronos
+  ```
 ## Build Matrix
 
 - network type
