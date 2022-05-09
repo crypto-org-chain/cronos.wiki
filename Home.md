@@ -1,3 +1,3 @@
 Welcome to the cronos wiki!
 
-[[Reproducible Build]]
+[[Reproducible Build With Nix]]
