@@ -21,7 +21,7 @@ It's possible to reproducibly build cronosd binaries locally using nix.
   - re-distributable bundle
   - re-distributable tarball, the tarball of the above bundle.
 
-The package name is constructed by joining the above properties with seperator `-`, omitting the default values, for example:
+The package name is constructed by joining the above properties with separator `-`, omitting the default values, for example:
 - `cronosd` means `mainnet` `rocksdb` nix package.
 - `cronosd-tarball` means `mainnet` `rocksdb` re-distributable tarball.
 - `cronosd-goleveldb-tarball` means `mainnet` `goleveldb` re-distributable tarball.
