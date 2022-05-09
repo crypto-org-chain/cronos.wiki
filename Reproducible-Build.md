@@ -11,15 +11,15 @@ It's possible to reproducibly build cronosd binaries locally using nix.
 ## Build Type Matrix
 
 - network type
-  - mainnet (default)
-  - testnet
+  - `mainnet` (default)
+  - `testnet`
 - db backend
-  - rocksdb (default)
-  - goleveldb
+  - `rocksdb` (default)
+  - `goleveldb`
 - build type
   - normal nix package (default)
   - re-distributable bundle
-  - re-distributable tarball
+  - re-distributable tarball, the tarball of the above bundle.
 
 The package name is constructed by joining the above properties with seperator `-`, omitting the default one, for example:
 - `cronosd` means mainnet rocksdb nix package.
