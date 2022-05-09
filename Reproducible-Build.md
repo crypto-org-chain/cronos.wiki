@@ -30,3 +30,6 @@ The nix flake url is like: `github:crypto-org-chain/cronos/$TAG_NAME#$PACKAGE_NA
 ```
 $ nix build github:crypto-org-chain/cronos/v0.7.0#cronosd-tarball
 ```
+
+The result is reside at `./result` by default, then you can copy the tarball to other machines with the same OS and arch.
+The re-distributable bundle/tarball has dynamic libraries included, no extra runtime dependency needed.
