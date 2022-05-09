@@ -26,7 +26,7 @@ The package name is constructed by joining the above properties with seperator `
 - `cronosd-tarball` means `mainnet` `rocksdb` re-distributable tarball.
 - `cronosd-testnet-goleveldb-tarball` means `testnet` `goleveldb` re-distributable tarball.
 
-The nix flake url is: `github:crypto-org-chain/cronos/$TAG_NAME#$PACKAGE_NAME`, just replace the `$TAG_NAME` and `$PACKAGE_NAME` to the one you needed, for example, the command to build a `v0.7.0` rocksdb mainnet re-distributable tarball is:
+The nix flake url is like: `github:crypto-org-chain/cronos/$TAG_NAME#$PACKAGE_NAME`, replace the `$TAG_NAME` and `$PACKAGE_NAME` to the one you needed, for example, the command to build a `v0.7.0` rocksdb mainnet re-distributable tarball is:
 ```
 $ nix build github:crypto-org-chain/cronos/v0.7.0#cronosd-tarball
 ```
