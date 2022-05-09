@@ -8,7 +8,7 @@ It's possible to reproducibly build cronosd binaries locally using nix.
   $ nix-env -iA cachix -f https://cachix.org/api/v1/install
   $ cachix use cronos
   ```
-## Build Matrix
+## Build Type Matrix
 
 - network type
   - mainnet (default)
