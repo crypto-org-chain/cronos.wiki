@@ -15,8 +15,13 @@ But a full patch could take days to finish, you can share the patched DB snapsho
 
 The command also provides several flags to support flexible usage:
 - Patch a range of blocks:
+
   `cronosd fix-unlucky-tx --start-block $START_BLOCK_NUMBER --end-block $END_BLOCK_NUMBER`, the range is inclusive.
+
 - Print the block numbers and tx indexes which need to be patched without actual patching, it's significantly faster than doing patching:
+
   `cronosd fix-unlucky-tx --start-block $START_BLOCK_NUMBER --end-block $END_BLOCK_NUMBER --print-block-numbers`
+
 - Read the block numbers to patch from a file (one block number per line):
+
   `cronosd fix-unlucky-tx --blocks-file /path/to/file`
