@@ -2,9 +2,10 @@ There's a known issue in `0.6.x` that when a transaction's execution exceeds the
 
 If you want to fully patch the historical block data, can follow such procedure:
 1. Update `cronosd` binary to `v0.6.10`.
-1. Prepare a temporary node, sync to block height `2693800` (`v0.7.0` upgrade point).
-1. Make sure the node is stopped.
-1. Run `cronosd fix-unlucky-tx --end-block 2693799`.
+1. Prepare a temporary node, and sync to block height `2693800` (`v0.7.0` upgrade point).
+1. Make sure the `cronosd` process is stopped.
+1. Run `cronosd fix-unlucky-tx --end-block 2693799 --print-block-numbers | cut -d ' ' -f 1 > /tmp/blocks`.
+1. Run `cronosd fix-unlucky-tx --blocks-file /tmp/blocks`.
 
 After the full patch, that unlucky txs will be returned in JSON-RPC responses.
 
