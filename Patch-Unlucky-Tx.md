@@ -14,9 +14,9 @@ After the full patch, that unlucky txs will be returned in JSON-RPC responses.
 But a full patch could take days to finish, you can share the patched DB snapshot to other nodes to avoid repeating this on multiple nodes.
 
 The command also provides several flags to support flexible usage:
-- Patch a range of blocks:
+- Patch a range of blocks (the range is inclusive):
 
-  `cronosd fix-unlucky-tx --start-block $START_BLOCK_NUMBER --end-block $END_BLOCK_NUMBER`, the range is inclusive.
+  `cronosd fix-unlucky-tx --start-block $START_BLOCK_NUMBER --end-block $END_BLOCK_NUMBER`
 
 - Print the block numbers and tx indexes which need to be patched without actual patching, it's significantly faster than doing patching:
 
