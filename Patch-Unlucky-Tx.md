@@ -1,5 +1,7 @@
 There's a known issue in `0.6.x` that when a transaction's execution exceeds the block gas limit, the execution side-effects are committed successfully, but the tx can't be found by the JSON-RPC APIs. The bug is fixed after the `v0.7.0` upgrade, and a CLI command `cronosd fix-unlucky-tx` is provided in the [v0.6.10 release](https://github.com/crypto-org-chain/cronos/releases/tag/v0.6.10) to fix the historical block data for RPC nodes.
 
+> Note: The recent [v0.6.x release branch](https://github.com/crypto-org-chain/cronos/tree/release/v0.6.x) contains a patch that improve the performance significantly, it's recommended to build a custom binary from there.
+
 **WARNING: Don't run the `fix-unlucky-tx` command on blocks generated after the `v0.7.0` upgrade.**
 
 If you want to fully patch the historical block data, can follow such procedure:
