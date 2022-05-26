@@ -34,7 +34,7 @@ After `v0.7.0` upgrade and before `v0.7.1` release, there's still a minor issue 
 
 ### Find the unlucky txs
 
-Upgrade the node to `v0.7.1` first and restart, and run:
+Upgrade the node to `v0.7.1` and restart, and run:
 
 ```
 $ cat > /tmp/find-unlucky-txs.py << EOF
