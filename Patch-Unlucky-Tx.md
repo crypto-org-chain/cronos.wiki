@@ -51,4 +51,5 @@ for tx in result["txs_results"] or []:
 EOF
 $ LATEST_HEIGHT=$(curl -s http://localhost:26657/status | jq -r ".result.sync_info.latest_block_height")
 $ seq 2693800 $LATEST_HEIGHT | xargs -I{} sh -c "curl -s http://localhost:26657/block_results\?height\={} | python3 /tmp/find-unlucky-txs.py" | tee /tmp/unlucky-blocks
+$ cronosd fix-unlucky-tx /tmp/unlucky-blocks
 ```
