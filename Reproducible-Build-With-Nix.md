@@ -39,5 +39,5 @@ The re-distributable bundle/tarball has dynamic libraries included, no extra run
 
 To keep the tarball redistributable, it has all the runtime dependencies included, the dynamic linker, and the shared libraries, and they are founded with a relative path, so it's important that the whole package is moved together.
 - `bin/cronosd`, the entry point, it's a wrapper script that executes the binary using the included dynamic linker.
-- `exe`, the executable.
-- `lib`, all the shared libraries.
+- `exe/cronosd`, the executable.
+- `lib/`, all the shared libraries.
