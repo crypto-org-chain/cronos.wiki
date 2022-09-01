@@ -33,4 +33,11 @@ $ nix build github:crypto-org-chain/cronos/v0.7.0#cronosd-tarball
 ```
 
 The result is reside at `./result` by default, then you can copy the tarball to other machines with the same OS and arch.
-The re-distributable bundle/tarball has dynamic libraries included, no extra runtime dependency needed.
+The re-distributable bundle/tarball has dynamic libraries included, no extra runtime dependency is needed.
+
+## Tarball Content
+
+To keep the tarball redistributable, it has all the runtime dependencies included, the dynamic linker, and the shared libraries, and they are founded with a relative path, so it's important that the whole package is moved together.
+- `bin`, a wrapper script that executes the binary with included dynamic linker.
+- `exe`, the executable.
+- `lib`, all the shared libraries.
