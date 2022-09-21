@@ -11,7 +11,7 @@ effectiveTipFee = effectiveGasPrice - baseFee
 // tx priority is proportional to effectiveTipFee
 ```
 
-When the default behavior where `tipFeeCap` is max int is:
+When the `ExtensionOptionDynamicFeeTx` is omitted and `tipFeeCap` defults to max int, the formula becomes:
 ```
 effectiveGasPrice = feeCap
 effectiveTipFee = feeCap - baseFee
