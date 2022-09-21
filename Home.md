@@ -5,3 +5,5 @@ Welcome to the cronos wiki!
 [[Patch Unlucky Tx]]
 
 [[Use Custom Tx Indexer]]
+
+[[Dynamic Fee Native Tx]]
