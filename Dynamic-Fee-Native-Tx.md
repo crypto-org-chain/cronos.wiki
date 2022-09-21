@@ -20,7 +20,7 @@ Which is a resemblance to cosmos-sdk's current behavior.
 
 ### IBC Relay
 
-It's important for some IBC relayers to have their messages processed in FIFO manner, they can archive that by setting the `tipFeeCap` through the `ExtensionOptionDynamicFeeTx`.
+It's important for some IBC relayers to have their messages processed in FIFO manner, they can achieve that by setting the `tipFeeCap` through the `ExtensionOptionDynamicFeeTx`.
 
 For example, by setting a big enough `feeCap` and constant `tipFeeCap`, effectively we have:
 ```
@@ -29,7 +29,7 @@ effectiveTipFee = tipFeeCap
 ```
 So we got a constant tx priority, tendermint v1 mempool will guarantee the FIFO behavior for the same priority.
 
-Currently, hermes main branch support settings the extension option, an example config looks like this:
+Currently, hermes main branch support setting the extension option, an example config looks like this:
 ```
 gas_price = { price = 6000000000000, denom = 'basetcro' }
 extension_options = [
