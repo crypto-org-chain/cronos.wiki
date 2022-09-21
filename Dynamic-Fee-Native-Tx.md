@@ -18,7 +18,7 @@ effectiveTipFee = feeCap - baseFee
 ```
 Which is a resemblance to cosmos-sdk's current behavior.
 
-### IBC Relay
+### IBC Relayer
 
 It's important for some IBC relayers to have their messages processed in FIFO manner, they can achieve that by setting the `tipFeeCap` through the `ExtensionOptionDynamicFeeTx`.
 
