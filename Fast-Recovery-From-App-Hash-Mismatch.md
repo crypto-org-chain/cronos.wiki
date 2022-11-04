@@ -24,7 +24,9 @@
 1. Disable iavl fastnode
 
    fastnode reindex alone is slow enough, disable it to make it faster to start up.
+
    Set `iavl-disable-fastnode = true` in `app.toml`
+
 2. Rollback tendermint state
    ```
    $ tendermint rollback --home /chain/.cronosd/
@@ -32,5 +34,5 @@
    ```
 3. Fast rollback app state, replace `$VER` to the version number shown in the above command.
    ```
-   $ nix run github:yihuang/python-iavl/a1aeedf -- fast-rollback --db /path/to/data/application.db --target $VER
+   $ nix run github:yihuang/python-iavl/a1aeedf -- fast-rollback --db /chain/.cronosd/data/application.db --target $VER
    ```
