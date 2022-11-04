@@ -32,7 +32,9 @@
    $ tendermint rollback --home /chain/.cronosd/
    Rolled back state to height $VER and hash [...]
    ```
-3. Fast rollback app state, replace `$VER` to the version number shown in the above command.
+3. Fast rollback app state
+   
+   replace `$VER` to the version number shown in the above command.
    ```
    $ nix run github:yihuang/python-iavl/a1aeedf -- fast-rollback --db /chain/.cronosd/data/application.db --target $VER
    ```
