@@ -13,6 +13,10 @@ NOTICE: `python-iavl` only support rocksdb for now.
    ```
    $ tendermint rollback --home /chain/.cronosd/
    ```
+   Using the standalone `tendermint` cli, could be installed with:
+   ```
+   $ go install github.com/tendermint/tendermint/cmd/tendermint@v0.34.22
+   ```
 3. Fast rollback app state, replace `$VER` to the version number shown in the above command.
    ```
    $ nix run github:yihuang/python-iavl/v0.0.1 -- fast-rollback --db /path/to/data/application.db --target $VER
