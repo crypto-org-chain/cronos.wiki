@@ -16,7 +16,7 @@
   $ # rocksdb
   $ nix run github:yihuang/python-iavl/a1aeedf
   $ # leveldb
-  $ nix run github:yihuang/python-iavl/a1aeedf#iavl-cli-rocksdb
+  $ nix run github:yihuang/python-iavl/a1aeedf#iavl-cli-leveldb
   ```
 
 ## Fast Rollback
