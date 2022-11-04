@@ -22,7 +22,8 @@
 ## Fast Rollback
 
 1. Disable iavl fastnode
-   fastnode reindex itself is slow enough, to make it faster, disable it.
+
+   fastnode reindex alone is slow enough, disable it to make it faster to start up.
    Set `iavl-disable-fastnode = true` in `app.toml`
 2. Rollback tendermint state
    ```
