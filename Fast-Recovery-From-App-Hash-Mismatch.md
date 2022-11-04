@@ -21,8 +21,6 @@
 
 ## Fast Rollback
 
-NOTICE: `python-iavl` only support rocksdb for now.
-
 1. Disable iavl fastnode
    fastnode reindex itself is slow enough, to make it faster, disable it.
    Set `iavl-disable-fastnode = true` in `app.toml`
