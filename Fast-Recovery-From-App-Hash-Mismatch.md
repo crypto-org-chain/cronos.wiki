@@ -12,6 +12,7 @@ NOTICE: `python-iavl` only support rocksdb for now.
 2. Rollback tendermint state
    ```
    $ tendermint rollback --home /chain/.cronosd/
+   Rolled back state to height $VER and hash [...]
    ```
    Using the standalone `tendermint` cli, could be installed with:
    ```
