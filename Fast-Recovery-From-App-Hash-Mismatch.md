@@ -1,6 +1,6 @@
 ## Context
 
-`cronosd rollback` provide a way to rollback and recover from app-hash mismatch failure, but it takes hours to run, here is a faster way to do it.
+`cronosd rollback` provide a way to rollback and recover from app-hash mismatch failure, but it takes hours to run on archive node, here is a faster way to do it.
 
 ## Prerequisite
 
