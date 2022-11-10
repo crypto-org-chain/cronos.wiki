@@ -12,12 +12,12 @@
   $ go install github.com/tendermint/tendermint/cmd/tendermint@v0.34.22
   ```
 - [install nix](https://nixos.org/download.html)
-- [python-iavl](https://github.com/yihuang/python-iavl), could be run with nix on the fly:
+- [python-iavl](https://github.com/crypto-com/python-iavl), could be run with nix on the fly:
   ```
   $ # rocksdb
-  $ nix run github:yihuang/python-iavl/a1aeedf
+  $ nix run github:crypto-com/python-iavl/c4a8a13#iavl-cli
   $ # leveldb
-  $ nix run github:yihuang/python-iavl/a1aeedf#iavl-cli-leveldb
+  $ nix run github:crypto-com/python-iavl/c4a8a13#iavl-cli-leveldb
   ```
 
 ## Fast Rollback
