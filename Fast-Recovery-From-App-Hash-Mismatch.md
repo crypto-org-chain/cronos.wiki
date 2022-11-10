@@ -11,6 +11,7 @@
   # leveldb
   $ go install github.com/tendermint/tendermint/cmd/tendermint@v0.34.22
   ```
+- [install nix](https://nixos.org/download.html)
 - [python-iavl](https://github.com/yihuang/python-iavl), could be run with nix on the fly:
   ```
   $ # rocksdb
