@@ -39,3 +39,7 @@
    ```
    $ nix run github:yihuang/python-iavl/a1aeedf -- fast-rollback --db /chain/.cronosd/data/application.db --target $VER
    ```
+
+## Side Effects
+
+As far as we understand, the only side effect is waste some disk space by leaving some orphan nodes in the db, should not be a big deal.
