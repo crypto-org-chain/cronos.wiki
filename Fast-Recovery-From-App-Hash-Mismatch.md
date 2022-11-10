@@ -21,9 +21,9 @@
 
 ## Fast Rollback
 
-1. Disable iavl fastnode
+1. Disable iavl fastnode (Optional)
 
-   fastnode reindex alone is slow enough, disable it to make it faster to start up.
+   After rollback, fastnode index will be recreated automatically which is slow enough, can disable it first to make it start faster.
 
    Set `iavl-disable-fastnode = true` in `app.toml`
 
