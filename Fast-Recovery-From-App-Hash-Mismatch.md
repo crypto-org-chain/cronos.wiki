@@ -37,7 +37,7 @@
    
    replace `$VER` to the version number shown in the above command.
    ```
-   $ nix run github:yihuang/python-iavl/a1aeedf -- fast-rollback --db /chain/.cronosd/data/application.db --target $VER
+   $ nix run github:crypto-com/python-iavl/c4a8a13 -- fast-rollback --db /chain/.cronosd/data/application.db --target $VER
    ```
 
 ## Side Effects
