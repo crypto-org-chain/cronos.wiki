@@ -37,11 +37,11 @@ To obtain the most completed database, we suggest you run it with v0.7.0 (https:
 
 - goleveldb
 
-  https://crypto-org-mainnet-fullnode-backup.s3.ap-southeast-1.amazonaws.com/cronosmainnet_25-1-goleveldb-20220526/data.tar.gz
+  https://crypto-org-mainnet-fullnode-backup.s3.ap-southeast-1.amazonaws.com/cronosmainnet_25-1-goleveldb-20220729/data.tar.gz
 
 - rocksdb
 
-  https://crypto-org-mainnet-fullnode-backup.s3.ap-southeast-1.amazonaws.com/cronosmainnet_25-1-rocksdb-20220519/data.tar.gz
+  https://crypto-org-mainnet-fullnode-backup.s3.ap-southeast-1.amazonaws.com/cronosmainnet_25-1-rocksdb-20220923/data.tar.gz
 
 ## Post `v0.7.0` upgrade
 
