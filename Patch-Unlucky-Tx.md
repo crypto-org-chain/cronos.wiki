@@ -28,7 +28,9 @@ The command also provides several flags to support flexible usage:
 
   `cronosd fix-unlucky-tx --blocks-file /path/to/file`
 
-We also provide archive node with patched data directory (it also synced to a recent block after the v0.7.0 upgrade, but didn't include the post v0.7.0 patch). 
+
+### Patched, archived snapshots
+We also provide an archive node with patched data directory (it also synced to a recent block after the v0.7.0 upgrade, but didn't include the post v0.7.0 patch). 
 
 Please note that they are post-upgrade snapshots.  
 Since the update of v0.7.0, the missing transaction in the case of the “overflowing” block should stop happening. However, after v0.7.0, there is still an edge case regarding the tx that exceeds the block gas limit - although the tx is reverted in such case, the tx fee is deducted from the sender, and the sender’s nonce is also increased. However, the tx is not shown in JSON-RPC response.
