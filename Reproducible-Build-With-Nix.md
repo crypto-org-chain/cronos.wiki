@@ -106,3 +106,4 @@ Make sure you can do `ssh nix-docker` without input password for ssh.
   ```
   $ nix build --builders "ssh://nix-docker x86_64-linux" .#legacyPackages.x86_64-linux.cronos-matrix.cronosd-image 
   ```
+  The result file can be import with `docker import`.
