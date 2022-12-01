@@ -13,23 +13,22 @@ It's possible to reproducibly build cronosd binaries locally using nix.
 - network type
   - `mainnet` (default)
   - `testnet`
-- db backend
-  - `rocksdb` (default)
-  - `goleveldb`
 - build type
   - normal nix package (default)
-  - re-distributable bundle
-  - re-distributable tarball, the tarball of the above bundle.
+  - bundle: re-distributable bundle
+  - tarball: the tarball of the above bundle.
+  - image: docker image of the bundle
+
+The binary support both rocksdb and goleveldb backends.
 
 The package name is constructed by joining the above properties with separator `-`, omitting the default values, for example:
 - `cronosd` means `mainnet` `rocksdb` nix package.
-- `cronosd-tarball` means `mainnet` `rocksdb` re-distributable tarball.
-- `cronosd-goleveldb-tarball` means `mainnet` `goleveldb` re-distributable tarball.
-- `cronosd-testnet-goleveldb-tarball` means `testnet` `goleveldb` re-distributable tarball.
+- `cronosd-tarball` means `mainnet` re-distributable tarball.
+- `cronosd-testnet-tarball` means `testnet` re-distributable tarball.
 
-The nix flake url is like: `github:crypto-org-chain/cronos/$TAG_NAME#$PACKAGE_NAME`, replace the `$TAG_NAME` and `$PACKAGE_NAME` to the one you needed, for example, the full command to build a `v0.7.0` `rocksdb` `mainnet` re-distributable tarball is:
+The nix flake url is like: `github:crypto-org-chain/cronos/$TAG_NAME#$PACKAGE_NAME`, replace the `$TAG_NAME` and `$PACKAGE_NAME` to the one you needed, for example, the full command to build a `v1.0.0` `mainnet` re-distributable tarball is:
 ```
-$ nix build github:crypto-org-chain/cronos/v0.7.0#cronosd-tarball
+$ nix build github:crypto-org-chain/cronos/v1.0.0#cronosd-tarball
 ```
 
 The result is reside at `./result` by default, then you can copy the tarball to other machines with the same OS and arch.
@@ -42,7 +41,9 @@ To keep the tarball redistributable, it has all the runtime dependencies include
 - `exe/cronosd`, the executable.
 - `lib/`, all the shared libraries.
 
-## Remote Building Setup
+## Build Linux Binary on Mac
+
+### Remote Building Setup
 
 Run the builder in docker:
 
@@ -94,14 +95,14 @@ EOF
 
 Make sure you can do `ssh nix-docker` without input password for ssh.
 
-## Build Linux Binary on Mac
+### Building
 
-Build raw binary:
-```
-$ nix build --builders "ssh://nix-docker x86_64-linux" .#legacyPackages.x86_64-linux.cronos-matrix.cronosd
-```
+- Raw binary:
+  ```
+  $ nix build --builders "ssh://nix-docker x86_64-linux" .#legacyPackages.x86_64-linux.cronos-matrix.cronosd
+  ```
 
-Build docker image:
-```
-$ nix build --builders "ssh://nix-docker x86_64-linux" .#legacyPackages.x86_64-linux.cronos-matrix.cronosd-image 
-```
+- Docker image:
+  ```
+  $ nix build --builders "ssh://nix-docker x86_64-linux" .#legacyPackages.x86_64-linux.cronos-matrix.cronosd-image 
+  ```
