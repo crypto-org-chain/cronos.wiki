@@ -12,7 +12,7 @@ By default the sst file sizes are capped at 65m, so we end up with big number of
 
 - Bigger file size: 300+M
 - Bigger block size: 32k
-- Higher compression: zstd with preset dictionary, need rocksdb v7[^2]
+- Higher compression: zstd with preset dictionary, need rocksdb v7 [^2]
 
 It can be done using rocksdb's builtin `ldb` like this:
 
