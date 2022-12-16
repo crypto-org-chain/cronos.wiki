@@ -8,7 +8,7 @@ Using compaction filter to delete orphan records ([cmd in cronosd](https://githu
 
 ### Offline Compaction
 
-By default the sst file sizes are capped at 65m, so we end up with big number of sst files, before we turn the options in the binary, we can do offline compaction to rewrite the sst files with more efficient parameters:
+By default the sst file sizes are capped at 65m, so we end up with lots of sst files, before we turn the options in the binary, we can do offline compaction to rewrite the sst files with more efficient parameters:
 
 - Bigger file size: 300+M
 - Bigger block size: 32k
