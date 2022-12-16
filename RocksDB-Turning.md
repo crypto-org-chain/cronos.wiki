@@ -19,7 +19,3 @@ It can be done using rocksdb's builtin `ldb` like this:
 ```
 ldb compact --db=application.db --file_size=340787200 --block_size=32768 --compression_type=zstd --compression_max_dict_bytes=112640
 ``` 
-
-
-[^1]: 
-[^2]: 
