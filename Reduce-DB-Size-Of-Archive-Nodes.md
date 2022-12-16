@@ -1,12 +1,10 @@
-## DB Size
-
 Let's focus on db size issue of archive nodes.
 
-### Delete Orphan Records
+## Delete Orphan Records
 
 Using compaction filter to delete orphan records ([cmd in cronosd](https://github.com/crypto-org-chain/cronos/pull/788)) can save around 24% db size, it has no effect on main operations, but pruning old version won't work anymore, we'll provide new tools to do pruning without relying on those orphan records.
 
-### Offline Compaction
+## Offline Compaction
 
 By default the sst file sizes are capped at 65m, so we end up with lots of sst files, before we turn the options in the binary, we can do offline compaction to rewrite the sst files with more efficient parameters:
 
