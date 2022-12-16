@@ -4,7 +4,7 @@ Let's focus on db size issue of archive nodes.
 
 ### Delete Orphan Records
 
-Using compaction filter to delete orphan records[^1], which can save around 24% db size, it has no effect on main operations, but pruning old version won't work anymore, we'll provide new tools to do pruning without relying on those orphan records.
+Using compaction filter to delete orphan records [^1], which can save around 24% db size, it has no effect on main operations, but pruning old version won't work anymore, we'll provide new tools to do pruning without relying on those orphan records.
 
 ### Offline Compaction
 
