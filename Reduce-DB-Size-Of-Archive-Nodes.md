@@ -10,10 +10,10 @@ By default the sst file sizes are capped at 65m, so we end up with lots of sst f
 
 - Bigger file size: 300+M
 - Bigger block size: 32k
-- Higher compression: zstd with preset dictionary, need rocksdb v7 ([cronos PR](https://github.com/crypto-org-chain/cronos/pull/793))
+- Higher compression: zstd with preset dictionary, need rocksdb v7.
 
-It can be done using rocksdb's builtin `ldb` like this:
+It can be done using cronosd in [this PR](https://github.com/crypto-org-chain/cronos/pull/793)
 
 ```
-ldb compact --db=application.db --file_size=340787200 --block_size=32768 --compression_type=zstd --compression_max_dict_bytes=112640
+cronosd compact-db /path/to/application.db
 ``` 
