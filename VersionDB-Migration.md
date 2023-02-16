@@ -72,7 +72,7 @@ $ cronosd changeset verify data --save-snapshot snapshot --target-version 300000
 $ cronosd changeset verify data --load-snapshot snapshot
 ```
 
-The format of change set files are documented [here](memiavl/README.md#change-set-file).
+The format of change set files are documented [here](https://github.com/crypto-org-chain/cronos/tree/release/v1.0.x/versiondb/memiavl#change-set-file).
 
 ### Build VersionDB
 
