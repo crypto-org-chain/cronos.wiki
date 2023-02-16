@@ -6,7 +6,7 @@ VersionDB stores multiple versions of on-chain state key-value pairs directly, w
 
 Currently grpc query service don't need to support proof generation, so versiondb alone is enough to support grpc query service, there's already a `--grpc-only` flag for one to start a standalone grpc query service.
 
-There could be different implementations for the idea of versiondb, the current implementation we delivered is based on rocksdb v7's experimental user-defined timestamp[^1], it stores the data in a standalone rocksdb instance, it don't support other db backend yet, but the other databases in the node still support multiple backends as before.
+There could be different implementations for the idea of versiondb, the current implementation we delivered is based on rocksdb v7's [experimental user-defined timestamp](https://github.com/facebook/rocksdb/wiki/User-defined-Timestamp-%28Experimental%29), it stores the data in a standalone rocksdb instance, it don't support other db backend yet, but the other databases in the node still support multiple backends as before.
 
 After migrated to archived versiondb, there's no point to keep the full archived IAVL tree anymore, it's recommended to prune the IAVL tree to keep only recent versions, for example versions within the unbonding period or even less.
 
@@ -105,5 +105,3 @@ It only takes a few minutes to run on our testnet archive node, it only suppot g
 ### Catch Up With IAVL Tree
 
 If an non-empty versiondb lags behind from the current `application.db`, the node will refuse to startup, in this case user can either sync versiondb to catch up with  `application.db`, or simply restore the  `application.db` with the correct version of snapshot. To catch up, you can follow the similar procedure as migrating from genesis, just passing the block range in change set dump command.
-
-[^1]: https://github.com/facebook/rocksdb/wiki/User-defined-Timestamp-%28Experimental%29
