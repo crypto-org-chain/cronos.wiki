@@ -38,7 +38,7 @@ The legacy state migration process is done in two main steps:
 $ cronosd changeset dump data --home /chain/.cronosd
 ```
 
-`dump` command will extract the change sets from the IAVL tree, and store each store in separate directories, it use the store list registered in current version of `App` by default, you can customize that with `--stores` parameter. The change set files are segmented into different block chunks and compressed with zlib level 6 by default, the chunk size defaults to 1m blocks, the result `data` directly looks like this:
+`dump` command will extract the change sets from the IAVL tree, and store each store in separate directories, it use the store list registered in current version of `App` by default, you can customize that with `--stores` parameter. The change set files are segmented into different block chunks and compressed with zlib level 6 by default, the chunk size defaults to 1m blocks, the result `data` directory looks like this:
 
 ```
 data/acc/block-0.zz
