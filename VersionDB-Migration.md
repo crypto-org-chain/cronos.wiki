@@ -27,10 +27,13 @@ If the versiondb is not empty and it's latest version doesn't match the IAVL db'
 
 Since our chain is pretty big now, a lot of efforts have been put to make sure the transition process can finish in practical time. The migration process will try to parallelize the tasks as much as possible, and use significant ram, but there's flags for user to control the concurrency level and ram usage to make it runnable on different machine specs.
 
-The legacy state migration process is done in two main steps:
+The legacy state migration process is done mainly in three main steps:
 
 - Extract state change sets from existing archived IAVL tree.
-- Feed the change set files to versiondb.
+- Build the versiondb from the change set files.
+- Build a clean `application.db` from the change set files.
+
+![migration-process](https://user-images.githubusercontent.com/236070/219587066-f37dc7da-3020-46bf-ac21-b2ca12b7dd22.svg)
 
 ### Extract Change Sets
 
