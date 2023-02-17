@@ -33,7 +33,7 @@ The legacy state migration process is done mainly in three main steps:
 - Build the versiondb from the change set files.
 - Build a clean `application.db` from the change set files.
 
-![migration-process](https://user-images.githubusercontent.com/236070/219587066-f37dc7da-3020-46bf-ac21-b2ca12b7dd22.svg)
+<img width="782" alt="migration-diagram" src="https://user-images.githubusercontent.com/236070/219587827-b997ca0c-1fe1-4bdf-afb4-7cb8d514d738.png">
 
 ### Extract Change Sets
 
