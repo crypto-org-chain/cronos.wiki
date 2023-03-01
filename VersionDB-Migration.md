@@ -8,7 +8,7 @@ Currently grpc query service don't need to support proof generation, so versiond
 
 There could be different implementations for the idea of versiondb, the current implementation we delivered is based on rocksdb v7's [experimental user-defined timestamp](https://github.com/facebook/rocksdb/wiki/User-defined-Timestamp-%28Experimental%29), it stores the data in a standalone rocksdb instance, it don't support other db backend yet, but the other databases in the node still support multiple backends as before.
 
-After migrated to archived versiondb, there's no point to keep the full archived IAVL tree anymore, it's recommended to prune the IAVL tree to keep only recent versions, for example versions within the unbonding period or even less.
+After migrated to archived versiondb, you can prune the IAVL tree to reclaim disk size if you don't need the capability of generating merkle proofs on historical versions, we'll provide better support on that in the next phase of our storage optimization plan.
 
 ## Configuration
 
