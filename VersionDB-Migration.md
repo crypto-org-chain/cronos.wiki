@@ -10,6 +10,14 @@ There could be different implementations for the idea of versiondb, the current 
 
 After migrated to archived versiondb, you can prune the IAVL tree to reclaim disk size if you don't need the capability of generating merkle proofs on historical versions, we'll provide better support on that in the next phase of our storage optimization plan.
 
+## Limitations
+
+The limitations of the setup with versiondb and pruned IAVL tree are:
+- don't support `eth_getProof` for the historical versions that's pruned in IAVL tree.
+- don't support `/abci_query` for the historical versions that's pruned in IAVL tree.
+
+The other APIs should function just like an archive node as before.
+
 ## Configuration
 
 To enable versiondb, add `versiondb` to the list of `store.streamers` in `app.toml` like this:
