@@ -14,7 +14,7 @@ After migrated to archived versiondb, you can prune the IAVL tree to reclaim dis
 
 The limitations of the setup with versiondb and pruned IAVL tree are:
 - don't support `eth_getProof` for the historical versions that's pruned in IAVL tree.
-- don't support `/abci_query` for the historical versions that's pruned in IAVL tree.
+- don't support non-grpc `/abci_query` for the historical versions that's pruned in IAVL tree.
 
 The other APIs should function just like an archive node as before.
 
