@@ -11,10 +11,6 @@ time --verbose cronosd snapshots restore 8190000 2 --home <node path>
 | IAVL(goleveldb) | 15h59m17  | 9.36G    | 22G     |
 | MemIAVL         | 5m8s      | 82.57M   | 14G[^1] |
 
-### Notes
-
-- 
-
 ## Block Replaying
 
 ### Prepare Block Store
