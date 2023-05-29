@@ -9,7 +9,7 @@ time --verbose cronosd snapshots restore 8190000 2 --home <node path>
 |                 | Wall Time | Peak RSS | DB Size |
 | --------------- | --------- | -------- | ------- |
 | IAVL(goleveldb) | 15h59m17  | 9.36G    | 22G     |
-| MemIAVL         | 5m8s      | 82.57M   | 14G[^1] |
+| MemIAVL         | 5m8s      | 82.57M   | 14G     |
 
 ## Block Replaying
 
@@ -41,7 +41,7 @@ time --verbose cronosd start --home <node path> --halt-height 8200000
 |                 | Wall Time | Peak RSS |
 | --------------- | --------- | -------- |
 | IAVL(goleveldb) | 33m34s    | 3.45G    |
-| MemIAVL         | 2m40s     | 9.73G    |
+| MemIAVL         | 2m40s     | 9.73G[^1] |
 
 ## Snapshot Export
 
