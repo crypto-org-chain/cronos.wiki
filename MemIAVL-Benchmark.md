@@ -61,4 +61,5 @@ time --verbose cronosd snapshots export --height 8200000 --home <node path>
 | MemIAVL         | 8m14s     | 16.8G    |
 
 [^1]: RSS comparison is actually unfair to memiavl, because the OS page caches backing the mmap-ed file are counted into user process's RSS, while those backing the file read/write operations are not, the leveldb/rocksdb also heavily rely on the OS page caches, but those caches are not counted in the recorded RSS numbers.
+
 [^2]: the goleveldb task failed at around 90% progress, because of goleveldb dependency bug, may need to re-run the benchmark with different version or different backends.
