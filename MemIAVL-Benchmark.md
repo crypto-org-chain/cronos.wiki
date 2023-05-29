@@ -32,6 +32,8 @@ cronosd start --home <node path> --halt-height 8200000
 
 Then we restore the backup app state, now the cometbft db has 10k more blocks than app state, and when node startup the abci handshake will replay those blocks locally.
 
+### Local Sync
+
 Run following command with and without memiavl:
 
 ```
