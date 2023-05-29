@@ -55,7 +55,7 @@ time --verbose cronosd snapshots export --height 8200000 --home <node path>
 
 |                 | Wall Time | Peak RSS |
 | --------------- | --------- | -------- |
-| IAVL(goleveldb) | 10h25m    | 2.48G    |
+| IAVL(goleveldb) | 10h25m[^2]    | 2.48G    |
 | MemIAVL         | 8m14s     | 16.8G    |
 
 [^1]: RSS comparison is actually unfair to memiavl, because the OS page caches backing the mmap-ed file are counted into user process's RSS, while those backing the file read/write operations are not, the leveldb/rocksdb also heavily rely on the OS page caches, but those caches are not counted in the recorded RSS numbers.
