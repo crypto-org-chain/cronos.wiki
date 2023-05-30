@@ -1,3 +1,5 @@
+We use cronos mainnet data for the benchmark.
+
 ## Snapshot Restoration
 
 Prepare a snapshot of `8190000` in local snapshot store, and run following command with and without memiavl:
