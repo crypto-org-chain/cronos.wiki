@@ -36,7 +36,8 @@ When versiondb is released, we recommend user to setup pruned iavl tree together
 
 ### State Sync Node
 
-`memiavl` can do state-sync snapshot restoration much faster than current iavl, it's actually faster than chunk downloading speed, with `memiavl`, state-sync node can be bootstraped in around 10minutes depending on the internet speed, if you download snapshot from CDN and do local restoration, it'll be even faster.
+`memiavl` can do state-sync snapshot restoration much faster than current iavl, it's actually much faster than chunk downloading speed, with `memiavl`, state-sync node can be bootstraped in around 10minutes depending on the internet speed, if you download snapshot from CDN and do local restoration, it'll be even faster.
+Just enable memiavl in `app.toml` before start state-sync.
 
 ### Snapshot Providers
 
