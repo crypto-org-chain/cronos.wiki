@@ -1,6 +1,6 @@
-`memiavl` is a drop-in replacement for current iavl implementation, it's a huge performance boost for the node, it can be enabled by turn on the `memiavl.enable` config item in `app.toml`, it uses a standalone db directory `data/memiavl.db`, if you disable it later, the `data/application.db` will be used again by the default iavl, so it's ok to switch between them back and forth.
+`memiavl` is a drop-in replacement for current iavl implementation, it's a huge performance boost for the node, it can be enabled by turning on the `memiavl.enable` config item in `app.toml`, it uses a standalone db directory `data/memiavl.db`, if you disable it later, the `data/application.db` will be used again by the default iavl, so it's ok to switch between them back and forth.
 
-`memiavl` can only support pruned node, the default configuration(`memiavl.snapshot-keep-recent=0`) is equavalent to `pruning=everything`, to support historical grpc query service, you should enable versiondb together with it, if you need to support very old merkle proof generations, don't use `memiavl`.
+`memiavl` only supports pruned node, the default configuration(`memiavl.snapshot-keep-recent=0`) is equivalent to `pruning=everything`, to support historical grpc query service, you should enable versiondb together with it, if you need to support very old merkle proof generations, don't use `memiavl`.
 
 The default `memiavl` section in `app.toml`:
 
@@ -36,9 +36,9 @@ When versiondb is released, we recommend user to setup pruned iavl tree together
 
 ### State Sync Node
 
-`memiavl` can do state-sync snapshot restoration much faster than current iavl, it's actually much faster than chunk downloading speed, with `memiavl`, state-sync node can be bootstraped in around 10minutes depending on the internet speed, if you download snapshot from CDN and do local restoration, it'll be even faster.
+`memiavl` can do state-sync snapshot restoration much faster than current iavl, it's actually much faster than chunk downloading speed, with `memiavl`, state-sync node can be bootstrapped in around 10minutes depending on the internet speed, if you download snapshot from CDN and do local restoration, it'll be even faster.
 Just enable memiavl in `app.toml` before start state-sync.
 
 ### Snapshot Providers
 
-`memiavl` can do state-sync snapshot export much faster as well, on cronos mainnet, snapshots can be exported in minutes instead of days, so it's recommended to run snapshot provider nodes with `memiavl`, so the snapshots will be much more up-to-date.
+`memiavl` can do state-sync snapshot export much faster as well, on Cronos mainnet, snapshots can be exported in minutes instead of days, so it's recommended to run snapshot provider nodes with `memiavl`, so the snapshots will be much more up-to-date.
