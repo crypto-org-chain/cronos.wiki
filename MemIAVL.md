@@ -1,6 +1,6 @@
 > WARNING: NOT RELEASED YET
 
-`memiavl` is a drop-in replacement for current iavl implementation, it's a huge performance boost([benchmark](MemIAVL-Benchmark) for the node, it can be enabled by turning on the `memiavl.enable` config item in `app.toml`, it uses a standalone db directory `data/memiavl.db`, if you disable it later, the `data/application.db` will be used again by the default iavl, so it's ok to switch between them back and forth.
+`memiavl` is a drop-in replacement for current iavl implementation, it's a huge performance boost([benchmark](MemIAVL-Benchmark)) for the node, it can be enabled by turning on the `memiavl.enable` config item in `app.toml`, it uses a standalone db directory `data/memiavl.db`, if you disable it later, the `data/application.db` will be used again by the default iavl, so it's ok to switch between them back and forth.
 
 `memiavl` only supports pruned node, the default configuration(`memiavl.snapshot-keep-recent=0`) is equivalent to `pruning=everything`, to support historical grpc query service, you should enable versiondb together with it, if you need to support very old merkle proof generations, don't use `memiavl`.
 
