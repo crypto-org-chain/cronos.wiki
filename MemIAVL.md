@@ -49,12 +49,12 @@ Just enable memiavl in `app.toml` before start state-sync.
 
 To migrate a semi-archived node to memiavl, one just need to restore a memiavl db to the same height as versiondb, then continue normal syncing from there, we can use local state-sync commands to do that:
 ```shell
-$ # download a snapshot whose version is smaller than versiondb's latest version
+# download a snapshot whose version is smaller than versiondb's latest version
 $ cronosd snapshots load /path/to/downloaded-snapshot.tar.gz
-$ # edit app.toml to enable memiavl
+# edit app.toml to enable memiavl
 $ cronosd snapshots restore <snapshot height> 2
-$ # edit app.toml to disable versiondb
+# edit app.toml to disable versiondb
 $ cronosd start --halt-height <versiondb height>
-$ # edit app.toml to enable versiondb
+# edit app.toml to enable versiondb
 $ cronosd start
 ```
