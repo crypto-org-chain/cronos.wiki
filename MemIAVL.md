@@ -51,10 +51,10 @@ To migrate a semi-archived node to memiavl, one just need to restore a memiavl d
 ```shell
 $ # download a snapshot whose version is smaller than versiondb's latest version
 $ cronosd snapshots load /path/to/downloaded-snapshot.tar.gz
-$ # enable memiavl
+$ # edit app.toml to enable memiavl
 $ cronosd snapshots restore <snapshot height> 2
-$ # disable versiondb, catchup memiavl
+$ # edit app.toml to disable versiondb
 $ cronosd start --halt-height <versiondb height>
-$ # enable versiondb and sync normally
+$ # edit app.toml to enable versiondb
 $ cronosd start
 ```
