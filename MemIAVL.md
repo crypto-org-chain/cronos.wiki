@@ -44,3 +44,16 @@ Just enable memiavl in `app.toml` before start state-sync.
 ### Snapshot Providers
 
 `memiavl` can do state-sync snapshot export much faster as well, on Cronos mainnet, snapshots can be exported in minutes instead of days, so it's recommended to run snapshot provider nodes with `memiavl`, so the snapshots will be much more up-to-date.
+
+## Migrate Semi-Archived Node
+
+To migrate a semi-archived node to memiavl, one just need to restore a memiavl db to the same height as versiondb, then set `memiavl.enable = true` and continue syncing from there, we can use local state-sync commands to do that:
+```shell
+$ # download a snapshot whose version is smaller than versiondb's latest version
+$ cronosd snapshots load /path/to/downloaded-snapshot.tar.gz
+$ cronosd snapshots restore <snapshot height> 2
+$ # enable memiavl and disable versiondb in app.toml
+$ cronosd start --halt-height <versiondb height>
+$ # enable versiondb and sync normally
+$ cronosd start
+```
