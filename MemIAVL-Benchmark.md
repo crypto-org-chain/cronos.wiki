@@ -2,7 +2,7 @@ We use cronos mainnet data for the benchmark.
 
 ## Snapshot Restoration
 
-Prepare a snapshot of `8190000` in local snapshot store, and run following command with and without memiavl:
+Prepare a snapshot of `8190000` (you can try a different version, should not affect the general result) in local snapshot store, and run following command with and without memiavl:
 
 ```
 time --verbose cronosd snapshots restore 8190000 2 --home <node path>
