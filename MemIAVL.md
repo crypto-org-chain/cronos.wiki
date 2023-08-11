@@ -1,4 +1,4 @@
-> WARNING: NOT RELEASED YET
+> WARNING: EXPERIMENTAL
 
 `memiavl` is a drop-in replacement for current iavl implementation, it's a huge performance boost([benchmark](MemIAVL-Benchmark)) for the node, it can be enabled by turning on the `memiavl.enable` config item in `app.toml`, it uses a standalone db directory `data/memiavl.db`, if you disable it later, the `data/application.db` will be used again by the default iavl, so it's ok to switch between them back and forth.
 
