@@ -58,3 +58,7 @@ $ cronosd start --halt-height <versiondb height>
 # edit app.toml to enable versiondb, and set `memiavl.async-commit-buffer = 0 or small positive number` to re-enable async commit.
 $ cronosd start
 ```
+
+## Compression
+
+Right now memiavl don't do any generic compressions to the data files, that'd kill the simplicity of current implementation, and probably hurt performance if not done right. But fortunately, at least on linux filesystem level compressions works well with mmap, we've been running memiavl on btrfs configured with zstd compression, and observed 60% compression rate on memiavl directory, and no visible performance regresions. So that's the recommended way to run memiavl for most efficient disk space usage.
