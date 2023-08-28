@@ -1,4 +1,35 @@
-In [Cronos v1.0.12](https://github.com/crypto-org-chain/cronos/releases/tag/v1.0.12), we introduced a new set of commands to do local state sync, but before we talk about that, let's understand how a "normal" state sync works, after you setup state-sync in config and start the node, the node will:
+In [Cronos v1.0.12](https://github.com/crypto-org-chain/cronos/releases/tag/v1.0.12), we introduced a new set of commands to do local state sync, the full command help screen is like this:
+
+```
+$ cronosd snapshots --help
+Manage local snapshots
+
+Usage:
+  cronosd snapshots [command]
+
+Available Commands:
+  delete      Delete a local snapshot
+  dump        Dump the snapshot as portable archive format
+  export      Export app state to snapshot store
+  list        List local snapshots
+  load        Load a snapshot archive file (.tar.gz) into snapshot store
+  restore     Restore app state from local snapshot
+
+Flags:
+  -h, --help   help for snapshots
+
+Global Flags:
+      --home string         directory for config and data (default "/Users/yihuang/.cronos")
+      --log_format string   The logging format (json|plain) (default "plain")
+      --log_level string    The logging level (trace|debug|info|warn|error|fatal|panic) (default "info")
+      --trace               print out full stack trace on errors
+
+Use "cronosd snapshots [command] --help" for more information about a command.
+```
+
+### Local State Sync
+
+Before we dive into local state sync, let's understand the "normal" state sync first. After you setup state-sync in config and start the node, the node will the following procedure:
 
 1. discover snapshots on the p2p network.
 2. verify the snapshot metadata by verifying the block headers between the snapshot and the trusted block height.
@@ -7,9 +38,11 @@ In [Cronos v1.0.12](https://github.com/crypto-org-chain/cronos/releases/tag/v1.0
 5. bootstrap cometbft state.
 6. start normal sync.
 
-With "normal" state sync, the node does all above steps automatically, it works great when the chain is small, but as the chain grows, the procedure becomes slow and unstable, the local state sync commands try to break down the procedure into smaller steps:
+With "normal" state sync, the procedure is done automatically on startup, it works great when the state is small, but as the chain grows, the procedure becomes slow and unstable, 
 
-1. discover snapshots from offline communications, for example community can share the snapshot with a http server.
+The new commands try to break down the procedure into smaller steps:
+
+1. discover and download snapshots from out-of-band communications, for example community can share the snapshots with a http server.
 2. user download the shared snapshots with whatever tools and import into local snapshot database.
    ```
    $ cronosd snapshots load /path/to/downloaded-snapshot.tar.gz
