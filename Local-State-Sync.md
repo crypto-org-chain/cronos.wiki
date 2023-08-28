@@ -49,7 +49,7 @@ The new commands try to break down the procedure into smaller steps:
    $ cronosd snapshots list
    <height> <format>
    ```
-3. restore app state from the snapshot:
+3. restore app state from the snapshot (this step is much faster with [[MemIAVL]]):
    ```
    cronosd snapshots restore <height> <format>
    ```
