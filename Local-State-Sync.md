@@ -29,12 +29,12 @@ Use "cronosd snapshots [command] --help" for more information about a command.
 
 ### Local State Sync
 
-Before we dive into local state sync, let's understand the "normal" state sync first. After you setup state-sync in config and start the node, the node will the following procedure:
+Before we dive into local state sync, let's understand the "normal" state sync first. After you setup state-sync in config and start the node, the node will do the following procedure:
 
 1. discover snapshots on the p2p network.
 2. verify the snapshot metadata by verifying the block headers between the snapshot and the trusted block height.
 3. download snapshot chunks from the p2p network.
-4. restore app state from the snapshot.
+4. restore app state from the downloaded snapshot chunks.
 5. bootstrap cometbft state.
 6. start normal sync.
 
