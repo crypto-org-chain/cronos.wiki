@@ -61,13 +61,13 @@ The new commands try to break down the procedure into smaller steps:
 
 ### Snapshot Provider
 
-On the other hand, the snapshot providers can dump and share local snapshot to the portable tarball using following command:
+On the other hand, the snapshot providers can dump the local snapshots into a portable tarball using following command:
 
 ```
 $ cronosd snapshots dump <height> <format> --output /path/to/snapshot.tar.gz
 ```
 
-One can also manually export arbitrary version of state using new command:
+Normally the snapshots are generated automatically using config `state-sync.snapshot-interval`, with new commands, one can also manually export arbitrary version of state:
 
 ```
 $ cronosd snapshots export --height <height>
