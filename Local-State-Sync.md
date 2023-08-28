@@ -1,4 +1,4 @@
-In cronos v1.0.12, we introduced a new set of commands to do local state sync, but before we talk about that, let's understand how a "normal" state sync works, after you setup state-sync in config and start the node, the node will:
+In [Cronos v1.0.12](https://github.com/crypto-org-chain/cronos/releases/tag/v1.0.12), we introduced a new set of commands to do local state sync, but before we talk about that, let's understand how a "normal" state sync works, after you setup state-sync in config and start the node, the node will:
 
 1. discover snapshots on the p2p network.
 2. verify the snapshot metadata by verifying the block headers between the snapshot and the trusted block height.
