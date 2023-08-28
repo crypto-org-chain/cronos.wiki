@@ -57,6 +57,7 @@ The new commands try to break down the procedure into smaller steps:
    ```
    cronosd tendermint bootstrap-state
    ```
+   This step requires the `statesync.*` configurations, the same as the normal state sync.
 5. start the node and sync normally.
 
 ### Snapshot Provider
