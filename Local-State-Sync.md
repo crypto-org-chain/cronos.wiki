@@ -57,7 +57,7 @@ The new commands try to break down the procedure into smaller steps:
    ```
    cronosd tendermint bootstrap-state
    ```
-5: start the node and sync normally.
+5. start the node and sync normally.
 
 ### Snapshot Provider
 
