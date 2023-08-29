@@ -31,6 +31,14 @@ On startup, the node will create a `StreamingService` to subscribe to latest sta
 
 If the versiondb is not empty and it's latest version doesn't match the IAVL db's last committed version, the startup will fail with error message `"versiondb lastest version %d doesn't match iavl latest version %d"`, that's to avoid creating gaps in versiondb accidentally. When this error happens, you just need to update versiondb to the latest version in iavl tree manually, or restore IAVL db to the same version as versiondb (see [#catch-up-with-iavl-tree](#catch-up-with-iavl-tree)).
 
+## State Sync
+
+For state sync node, after the local snapshot exists, you need to manually restore the initial versiondb:
+
+```
+$ cronosd changeset restore-versiondb <height> <format>
+```
+
 ## Migration
 
 Since our chain is pretty big now, a lot of efforts have been put to make sure the transition process can finish in practical time. The migration process will try to parallelize the tasks as much as possible, and use significant ram, but there's flags for user to control the concurrency level and ram usage to make it runnable on different machine specs.
