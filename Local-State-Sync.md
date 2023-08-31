@@ -49,9 +49,9 @@ The new commands try to break down the procedure into smaller steps:
    $ cronosd snapshots list
    <height> <format>
    ```
-3. restore app state from the snapshot (this step is much faster with [[MemIAVL]]):
+3. restore app state from the snapshot (this step is much faster with [[MemIAVL]] than current iavl):
    ```
-   cronosd snapshots restore <height> <format>
+   $ cronosd snapshots restore <height> <format>
    ```
 
    3a. (Optional) If you want to enable versiondb together, you need to restore the versiondb from the snapshot as well:
