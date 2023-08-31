@@ -68,7 +68,7 @@ The new commands try to break down the procedure into smaller steps:
 
 ### Snapshot Provider
 
-On the other hand, the snapshot providers can dump the local snapshots into a portable tarball using following command:
+On the other hand, the snapshot providers can dump the local snapshots into a portable tarball which can be shared with other machines:
 
 ```
 $ cronosd snapshots dump <height> <format> --output /path/to/snapshot.tar.gz
