@@ -59,7 +59,7 @@ The new commands try to break down the procedure into smaller steps:
       $ cronosd changeset restore-versiondb <height> <format>
       ```
 
-4. verify and bootstrap cometbft state based on current app state:
+4. verify and bootstrap cometbft state based on current app state and state sync configuration:
    ```
    cronosd tendermint bootstrap-state
    ```
