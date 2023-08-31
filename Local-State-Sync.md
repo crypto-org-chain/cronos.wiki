@@ -53,6 +53,12 @@ The new commands try to break down the procedure into smaller steps:
    ```
    cronosd snapshots restore <height> <format>
    ```
+
+   3a. (Optional) If you want to enable versiondb together, you need to restore the versiondb from the snapshot as well:
+      ```
+      $ cronosd changeset restore-versiondb <height> <format>
+      ```
+
 4. verify and bootstrap cometbft state based on current app state:
    ```
    cronosd tendermint bootstrap-state
