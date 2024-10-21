@@ -1,6 +1,6 @@
 https://github.com/crypto-org-chain/cronos/tree/main/testground
 
-## Multiple Validators
+## 3 Validators
 
 1. Batch Simple Transfer
 
@@ -157,7 +157,7 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
 
       ```
       {
-        "validators": 1,
+        "validators": 5,
         "fullnodes": 0,
         "validator_generate_load": true,
         "num_accounts": 8000,
