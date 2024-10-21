@@ -66,47 +66,9 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
 
     </details>
 
-1. Batch ERC20 Transfer
-
-   <details><summary>Options</summary>
-
-      ```json
-      {
-        "validators": 1,
-        "fullnodes": 0,
-        "validator_generate_load": true,
-        "num_accounts": 8000,
-        "num_txs": 100,
-        "batch_size": 100,
-        "num_idle": 20,
-        "tx_type": "erc20-transfer",
-        "config_patch": {
-          "mempool": {
-            "size": 10000
-          },
-          "consensus": {"timeout_commit": "20ms"}
-        },
-        "app_patch": {
-          "mempool":{"max-txs": -1},
-          "evm": {
-            "block-stm-pre-estimate": false
-          }
-        },
-        "genesis_patch": {
-          "consensus": {
-            "params": {
-              "block": {
-                "max_gas": "363000000"
-              }
-            }
-          }
-        }
-      }
-      ```
-   </details>
 ## Single Validator
 
-1. Batch Transactions
+1. Batch Simple Transfer
 
    <details><summary>Options</summary>
 
@@ -147,3 +109,42 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
     <details><summary>Cluster Result</summary>Peek a boo!</details>
     <details><summary>M3-MBP Native Result</summary>
     <details>
+
+1. Batch ERC20 Transfer
+
+   <details><summary>Options</summary>
+
+      ```json
+      {
+        "validators": 1,
+        "fullnodes": 0,
+        "validator_generate_load": true,
+        "num_accounts": 8000,
+        "num_txs": 100,
+        "batch_size": 100,
+        "num_idle": 20,
+        "tx_type": "erc20-transfer",
+        "config_patch": {
+          "mempool": {
+            "size": 10000
+          },
+          "consensus": {"timeout_commit": "20ms"}
+        },
+        "app_patch": {
+          "mempool":{"max-txs": -1},
+          "evm": {
+            "block-stm-pre-estimate": false
+          }
+        },
+        "genesis_patch": {
+          "consensus": {
+            "params": {
+              "block": {
+                "max_gas": "363000000"
+              }
+            }
+          }
+        }
+      }
+      ```
+   </details>
