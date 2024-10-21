@@ -14,7 +14,7 @@
       "fullnodes": 0,
       "validator_generate_load": true,
       "num_accounts": 2400,
-      "num_txs": 100,
+      "num_txs": 1,
       "num_idle": 20,
       "config_patch": {
         "mempool": {
@@ -52,7 +52,7 @@
       "fullnodes": 0,
       "validator_generate_load": true,
       "num_accounts": 2400,
-      "num_txs": 100,
+      "num_txs": 1,
       "num_idle": 20,
       "tx_type": "erc20-transfer",
       "config_patch": {
@@ -346,13 +346,78 @@
 1. Simple Transfer
 
    <details><summary>Options</summary>
-   TODO
+   
+    ```json
+    {
+      "validators": 1,
+      "fullnodes": 0,
+      "validator_generate_load": true,
+      "num_accounts": 8000,
+      "num_txs": 1,
+      "num_idle": 20,
+      "config_patch": {
+        "mempool": {
+          "size": 50000
+        },
+        "consensus": {"timeout_commit": "20ms"}
+      },
+      "app_patch": {
+        "mempool":{"max-txs": -1},
+        "evm": {
+          "block-stm-pre-estimate": false
+        }
+      },
+      "genesis_patch": {
+        "consensus": {
+          "params": {
+            "block": {
+              "max_gas": "363000000"
+            }
+          }
+        }
+      }
+    }
+    ```
+
    </details>
 
 1. ERC20 Transfer
 
    <details><summary>Options</summary>
-   TODO
+
+    ```json
+    {
+      "validators": 1,
+      "fullnodes": 0,
+      "validator_generate_load": true,
+      "num_accounts": 8000,
+      "num_txs": 1,
+      "tx_type": "erc20-transfer",
+      "num_idle": 20,
+      "config_patch": {
+        "mempool": {
+          "size": 50000
+        },
+        "consensus": {"timeout_commit": "20ms"}
+      },
+      "app_patch": {
+        "mempool":{"max-txs": -1},
+        "evm": {
+          "block-stm-pre-estimate": false
+        }
+      },
+      "genesis_patch": {
+        "consensus": {
+          "params": {
+            "block": {
+              "max_gas": "363000000"
+            }
+          }
+        }
+      }
+    }
+    ```
+
    </details>
 
 1. Batch Simple Transfer
@@ -703,3 +768,5 @@
     </details>
 
 ## 5 Validators
+
+TODO
