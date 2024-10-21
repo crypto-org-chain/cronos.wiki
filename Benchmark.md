@@ -2,7 +2,7 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
 
 ## Multiple Validators
 
-1. Batch Transactions
+1. Batch Simple Transfer
 
     <details><summary>Options</summary>
 
