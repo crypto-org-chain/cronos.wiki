@@ -4,6 +4,18 @@
 
 ## 3 Validators
 
+1. Simple Transfer
+
+   <details><summary>Options</summary>
+   TODO
+   </details>
+
+1. ERC20 Transfer
+
+   <details><summary>Options</summary>
+   TODO
+   </details>
+
 1. Batch Simple Transfer
 
     <details><summary>Options</summary>
@@ -612,3 +624,5 @@
       ```
 
     </details>
+
+## 5 Validators
