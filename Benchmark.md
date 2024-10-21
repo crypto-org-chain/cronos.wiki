@@ -1,6 +1,6 @@
 https://github.com/crypto-org-chain/cronos/tree/main/testground
 
-### Multiple Validators
+## Multiple Validators
 
 1. Batch Transactions
 
@@ -45,8 +45,5 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
     <details><summary>Cluster</summary>Peek a boo!</details>
     <details><summary>M3 mbp</summary>Peek a boo!</details>
 
-### Single Validator
+## Single Validator
 
-## Laptop
-
-### Single Validator
