@@ -11,7 +11,7 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
       "validators": 3,
       "fullnodes": 0,
       "validator_generate_load": true,
-      "num_accounts": 800,
+      "num_accounts": 2400,
       "num_txs": 100,
       "batch_size": 100,
       "num_idle": 20,
