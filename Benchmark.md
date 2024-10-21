@@ -8,7 +8,7 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
 
     <details><summary>Options</summary>
 
-    ```
+    ```json
     {
       "validators": 3,
       "fullnodes": 0,
