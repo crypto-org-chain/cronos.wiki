@@ -191,7 +191,7 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
 
 </details>
 
-## Single Validator
+## 1 Validator
 
 1. Batch Simple Transfer
 
