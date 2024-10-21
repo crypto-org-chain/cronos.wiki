@@ -193,6 +193,11 @@
 
     </details>
 
+    <details><summary>Cluster Result</summary>
+
+      https://github.com/crypto-org-chain/cronos-testground/actions/runs/11435577711
+
+    </details>
     <details><summary>M3-MBP Docker Result</summary>
 
       AVG TPS: `8458.333333333334`
