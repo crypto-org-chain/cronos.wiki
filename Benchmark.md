@@ -191,7 +191,7 @@
       }
       ```
 
-</details>
+    </details>
 
     <details><summary>M3-MBP Docker Result</summary>
 
@@ -257,6 +257,7 @@
       block 106 7000 2024-10-21 07:41:12 9333.333333333334
       block 107 7000 2024-10-21 07:41:13 9333.333333333334
       ```
+</details>
 
 ## 1 Validator
 
