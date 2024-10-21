@@ -1,4 +1,6 @@
-https://github.com/crypto-org-chain/cronos/tree/main/testground
+* [testground doc](https://github.com/crypto-org-chain/cronos/tree/main/testground)
+* [cluster runner](https://github.com/crypto-org-chain/cronos-testground)
+* Average TPS is calculated as, for a continuous range of block from `A` to `B`, calculate `sum(block size from A to B) / (block time A - block time A)`.
 
 ## 3 Validators
 
