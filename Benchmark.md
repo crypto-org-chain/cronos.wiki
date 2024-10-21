@@ -1,10 +1,8 @@
 https://github.com/crypto-org-chain/cronos/tree/main/testground
 
-## Cluster
-
 ### Multiple Validators
 
-1. Batch
+1. Batch Transactions
 
     <details><summary>Options</summary>
 
@@ -42,7 +40,8 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
     ```
 
     </details>
-    <details><summary>Result</summary>Peek a boo!</details>
+    <details><summary>Cluster</summary>Peek a boo!</details>
+    <details><summary>M3 mbp</summary>Peek a boo!</details>
 
 ### Single Validator
 
