@@ -353,7 +353,7 @@
       "fullnodes": 0,
       "validator_generate_load": true,
       "num_accounts": 8000,
-      "num_txs": 10,
+      "num_txs": 40,
       "num_idle": 20,
       "config_patch": {
         "mempool": {
@@ -391,7 +391,7 @@
       "fullnodes": 0,
       "validator_generate_load": true,
       "num_accounts": 8000,
-      "num_txs": 10,
+      "num_txs": 40,
       "tx_type": "erc20-transfer",
       "num_idle": 20,
       "config_patch": {
