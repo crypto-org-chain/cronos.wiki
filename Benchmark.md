@@ -19,7 +19,7 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
         "mempool": {
           "size": 10000
         },
-        "consensus": {"timeout_commit": "200ms"}
+        "consensus": {"timeout_commit": "20ms"}
       },
       "app_patch": {
         "mempool":{"max-txs": -1},
@@ -85,7 +85,7 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
           "mempool": {
             "size": 10000
           },
-          "consensus": {"timeout_commit": "200ms"}
+          "consensus": {"timeout_commit": "20ms"}
         },
         "app_patch": {
           "mempool":{"max-txs": -1},
