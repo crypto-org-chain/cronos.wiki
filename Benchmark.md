@@ -40,10 +40,8 @@ https://github.com/crypto-org-chain/cronos/tree/main/testground
     ```
 
     </details>
-
-    Results:
-    <details><summary>Cluster</summary>Peek a boo!</details>
-    <details><summary>M3 mbp</summary>Peek a boo!</details>
+    <details><summary>Cluster Result</summary>Peek a boo!</details>
+    <details><summary>M3-MBP Result</summary>Peek a boo!</details>
 
 ## Single Validator
 
