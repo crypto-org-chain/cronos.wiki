@@ -1,126 +1,140 @@
-# VersionDB
+ # VersionDB                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                             
+  VersionDB is a solution for the size issue of the IAVL database (`application.db`). At this stage, it is only recommended for archive and non-validator nodes (validator nodes are recommended to prune anyway).                                                           
+                                                                                                                                                                                                                                                                             
+  VersionDB stores multiple versions of on-chain state key-value pairs directly, without using a merklized tree structure like the IAVL tree. Both DB size and query performance are significantly better than the IAVL tree. The major feature it lacks compared to the IAVL
+   tree is root hash and merkle proof generation, so the IAVL tree is still required for those tasks.                                                                                                                                                                        
+                                                                                                                                                                                                                                                                             
+  The gRPC query service does not currently need to support proof generation, so VersionDB alone is sufficient to back it. A `--grpc-only` flag is already available for starting a standalone gRPC query service.                                                           
+  
+  There can be different implementations of the VersionDB idea. The current implementation is based on RocksDB v7's [experimental user-defined timestamp](https://github.com/facebook/rocksdb/wiki/User-defined-Timestamp-%28Experimental%29) and stores data in a standalone
+   RocksDB instance. It does not support other DB backends yet, but the other databases in the node continue to support multiple backends as before.
+                                                                                                                                                                                                                                                                             
+  After migrating to an archived VersionDB, you can prune the IAVL tree to reclaim disk space if you do not need to generate merkle proofs on historical versions. Better support for this will be provided in the next phase of our storage optimization plan.              
+  
+  ## Limitations                                                                                                                                                                                                                                                             
+                  
+  The limitations of the setup with VersionDB and a pruned IAVL tree are:                                                                                                                                                                                                    
+  
+  - `eth_getProof` is not supported for historical versions that have been pruned from the IAVL tree.                                                                                                                                                                        
+  - Non-gRPC `/abci_query` is not supported for historical versions that have been pruned from the IAVL tree.
+                                                                                                                                                                                                                                                                             
+  All other APIs function the same as on a regular archive node.                                                                                                                                                                                                             
+                                                                                                                                                                                                                                                                             
+  ## Configuration                                                                                                                                                                                                                                                           
+                  
+  To enable VersionDB, add `versiondb` to the list of `store.streamers` in `app.toml`:                                                                                                                                                                                       
+                  
+  ```toml                                                                                                                                                                                                                                                                    
+  [store]         
+  streamers = ["versiondb"]                                                                                                                                                                                                                                                  
+  ```                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                             
+  On startup, the node creates a `StreamingService` that subscribes to the latest state changes in real time and saves them to VersionDB. The DB instance is placed at `$NODE_HOME/data/versiondb`; the DB path is not currently customizable. The node will also switch the 
+  gRPC query service's backing store from the IAVL tree to VersionDB. You should migrate the legacy state in advance to make the transition smooth; otherwise, gRPC queries will not see the legacy versions.
+                                                                                                                                                                                                                                                                             
+  If VersionDB is non-empty and its latest version does not match the IAVL DB's last committed version, startup will fail with the error message `"versiondb lastest version %d doesn't match iavl latest version %d"`. This check prevents accidentally creating gaps in    
+  VersionDB. When this error occurs, either update VersionDB to the latest version in the IAVL tree manually, or restore the IAVL DB to the same version as VersionDB (see [Catch Up With IAVL Tree](#catch-up-with-iavl-tree)).
+                                                                                                                                                                                                                                                                             
+  ## State Sync                                                                                                                                                                                                                                                              
+  
+  For a state sync node, after the local snapshot exists, you need to manually restore the initial VersionDB:                                                                                                                                                                
+                  
+  ```bash
+  $ cronosd changeset restore-versiondb <height> <format>
+  ```
 
-VersionDB is a solution for the size issue of IAVL database, aka. `application.db`, at current stage, it's only recommended for archive and non-validator nodes to try (validator nodes are recommended to do pruning anyway).
+  ## Migration
 
-VersionDB stores multiple versions of on-chain state key-value pairs directly, without using a merklized tree structure like IAVL tree, both db size and query performance are much better than IAVL tree. The major lacking feature compared to IAVL tree is root hash and merkle proof generation, so we still need IAVL tree for those tasks.
+  Since our chain is now quite large, significant effort has gone into ensuring that the transition process completes in a practical amount of time. The migration parallelizes tasks as much as possible and uses significant RAM, but flags are provided to control        
+  concurrency and RAM usage so it can run on different machine specs.
+                                                                                                                                                                                                                                                                             
+  The legacy state migration is done in three main steps:                                                                                                                                                                                                                    
+  
+  - Extract state change sets from the existing archived IAVL tree.                                                                                                                                                                                                          
+  - Build VersionDB from the change set files.
+  - Build a clean `application.db` from the change set files.                                                                                                                                                                                                                
+                  
+  <img width="782" alt="migration-diagram" src="https://user-images.githubusercontent.com/236070/219587827-b997ca0c-1fe1-4bdf-afb4-7cb8d514d738.png">                                                                                                                        
+                  
+  ### Extract Change Sets                                                                                                                                                                                                                                                    
+                  
+  ```bash                                                                                                                                                                                                                                                                    
+  $ cronosd changeset dump data --home /chain/.cronosd --iavl-version <version>
+  ```
 
-Currently grpc query service don't need to support proof generation, so versiondb alone is enough to support grpc query service, there's already a `--grpc-only` flag for one to start a standalone grpc query service.
+  The `dump` command extracts change sets from the IAVL tree and stores each store in a separate directory. By default, it uses the list of stores registered in the current version of `App`; this can be customized with the `--stores` parameter.                         
+  
+  **Important:** The `--iavl-version` flag defaults to `1`. If your chain has blocks committed under IAVL version `0` (i.e. older blocks predating the v1 upgrade), you **must** explicitly set `--iavl-version 0` when dumping those blocks; otherwise they will be skipped 
+  and the dump will be incomplete. Always set `--iavl-version` explicitly to match the IAVL version that produced the blocks you want to extract.
+                                                                                                                                                                                                                                                                             
+  Change set files are segmented into block chunks and compressed with zlib level 6 by default. The default chunk size is 1M blocks. The resulting `data` directory looks like:                                                                                              
+  
+  ```                                                                                                                                                                                                                                                                        
+  data/acc/block-0.zz
+  data/acc/block-1000000.zz                                                                                                                                                                                                                                                  
+  data/acc/block-2000000.zz                                                                                                                                                                                                                                                  
+  ...                                                                                                                                                                                                                                                                        
+  data/authz/block-0.zz                                                                                                                                                                                                                                                      
+  data/authz/block-1000000.zz                                                                                                                                                                                                                                                
+  data/authz/block-2000000.zz                                                                                                                                                                                                                                                
+  ...                                                                                                                                                                                                                                                                        
+  ```                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                             
+  Extraction is the slowest step; a test run on a testnet archive node took around 11 hours on an 8-core SSD machine. Fortunately, change set files can be verified quickly (a few minutes), so they can be shared on a CDN in a trustless manner. Normal users should       
+  download them from a CDN and verify them locally, which is much faster than extracting them yourself.
+                                                                                                                                                                                                                                                                             
+  For the RocksDB backend, the `dump` command opens the DB in read-only mode and can run against a live node's DB. The goleveldb backend does not yet support this.
 
-There could be different implementations for the idea of versiondb, the current implementation we delivered is based on rocksdb v7's [experimental user-defined timestamp](https://github.com/facebook/rocksdb/wiki/User-defined-Timestamp-%28Experimental%29), it stores the data in a standalone rocksdb instance, it don't support other db backend yet, but the other databases in the node still support multiple backends as before.
+  #### Verify Change Sets                                                                                                                                                                                                                                                    
+  
+  ```bash                                                                                                                                                                                                                                                                    
+  $ cronosd changeset verify data
+  35b85a775ff51cbcc48537247eb786f98fc6a178531d48560126e00f545251be
+  {"version":"189","storeInfos":[{"name":"acc","commitId":{"version":"189" ...                                                                                                                                                                                               
+  ```                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                             
+  The `verify` command replays all change sets, rebuilds the target IAVL tree, and outputs the app hash and commit info of the target version (defaults to the latest version in the change sets). You can then manually check the app hash against the block headers.       
+                  
+  `verify` takes several minutes and several gigabytes of RAM to run. If RAM usage is a concern, it can run incrementally: export a snapshot at an intermediate version, then verify the remaining versions starting from that snapshot:                                     
+                  
+  ```bash                                                                                                                                                                                                                                                                    
+  $ cronosd changeset verify data --save-snapshot snapshot --target-version 3000000
+  $ cronosd changeset verify data --load-snapshot snapshot                                                                                                                                                                                                                   
+  ```                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                             
+  The change set file format is documented [here](https://github.com/crypto-org-chain/cronos/tree/release/v1.0.x/versiondb/memiavl#change-set-file).                                                                                                                         
+                  
+  ### Build VersionDB                                                                                                                                                                                                                                                        
+                  
+  To maximize initial data ingestion speed into RocksDB, we use the SST file writer feature to write out SST files first and then ingest them into the final DB. SST files for each store can be written in parallel. We also developed an external sorting algorithm to sort
+   the data before writing the SST files, so the SST files do not overlap and can be ingested directly into the bottom-most level of the final DB.
+                                                                                                                                                                                                                                                                             
+  ```bash         
+  $ cronosd changeset build-versiondb-sst ./data ./sst
+  $ cronosd changeset ingest-versiondb-sst /home/.cronosd/data/versiondb sst/*.sst --move-files --maximum-version 189                                                                                                                                                        
+  ```                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                             
+  You can control peak RAM usage with `--concurrency` and `--sorter-chunk-size`.                                                                                                                                                                                             
+                                                                                                                                                                                                                                                                             
+  With default parameters, this finishes in around 12 minutes on our testnet archive node test (8 cores, peak RSS 2 GB).                                                                                                                                                     
+                  
+  ### Restore IAVL Tree                                                                                                                                                                                                                                                      
+                  
+  When migrating an existing archive node to VersionDB, it is recommended to rebuild `application.db` from scratch to reclaim disk space more quickly. We provide a command to restore a single version of the IAVL tree from a memiavl snapshot:                            
+                  
+  ```bash                                                                                                                                                                                                                                                                    
+  $ # create memiavl snapshot
+  $ cronosd changeset verify data --save-snapshot snapshot                                                                                                                                                                                                                   
+  $ # restore application.db
+  $ cronosd changeset restore-app-db snapshot application.db                                                                                                                                                                                                                 
+  ```             
 
-After migrated to archived versiondb, you can prune the IAVL tree to reclaim disk size if you don't need the capability of generating merkle proofs on historical versions, we'll provide better support on that in the next phase of our storage optimization plan.
+  Then replace the entire `application.db` in the node with the newly generated one.
 
-## Limitations
-
-The limitations of the setup with versiondb and pruned IAVL tree are:
-- don't support `eth_getProof` for the historical versions that's pruned in IAVL tree.
-- don't support non-grpc `/abci_query` for the historical versions that's pruned in IAVL tree.
-
-The other APIs should function just like an archive node as before.
-
-## Configuration
-
-To enable versiondb, add `versiondb` to the list of `store.streamers` in `app.toml` like this:
-
-```toml
-[store]
-streamers = ["versiondb"]
-```
-
-On startup, the node will create a `StreamingService` to subscribe to latest state changes in realtime and save them to versiondb, the db instance is placed at `$NODE_HOME/data/versiondb` directory, there's no way to customize the db path currently. It'll also switch grpc query service's backing store to versiondb from IAVL tree, you should migrate the legacy states in advance to make the transition smooth, otherwise, the grpc queries can't see the legacy versions.
-
-If the versiondb is not empty and it's latest version doesn't match the IAVL db's last committed version, the startup will fail with error message `"versiondb lastest version %d doesn't match iavl latest version %d"`, that's to avoid creating gaps in versiondb accidentally. When this error happens, you just need to update versiondb to the latest version in iavl tree manually, or restore IAVL db to the same version as versiondb (see [#catch-up-with-iavl-tree](#catch-up-with-iavl-tree)).
-
-## State Sync
-
-For state sync node, after the local snapshot exists, you need to manually restore the initial versiondb:
-
-```
-$ cronosd changeset restore-versiondb <height> <format>
-```
-
-## Migration
-
-Since our chain is pretty big now, a lot of efforts have been put to make sure the transition process can finish in practical time. The migration process will try to parallelize the tasks as much as possible, and use significant ram, but there's flags for user to control the concurrency level and ram usage to make it runnable on different machine specs.
-
-The legacy state migration process is done mainly in three main steps:
-
-- Extract state change sets from existing archived IAVL tree.
-- Build the versiondb from the change set files.
-- Build a clean `application.db` from the change set files.
-
-<img width="782" alt="migration-diagram" src="https://user-images.githubusercontent.com/236070/219587827-b997ca0c-1fe1-4bdf-afb4-7cb8d514d738.png">
-
-### Extract Change Sets
-
-```bash
-$ cronosd changeset dump data --home /chain/.cronosd
-```
-
-`dump` command will extract the change sets from the IAVL tree, and store each store in separate directories, it use the store list registered in current version of `App` by default, you can customize that with `--stores` parameter. The change set files are segmented into different block chunks and compressed with zlib level 6 by default, the chunk size defaults to 1m blocks, the result `data` directory looks like this:
-
-```
-data/acc/block-0.zz
-data/acc/block-1000000.zz
-data/acc/block-2000000.zz
-...
-data/authz/block-0.zz
-data/authz/block-1000000.zz
-data/authz/block-2000000.zz
-...
-```
-
-The extraction is the slowest step, the test run on testnet archive node takes around 11 hours on a 8core ssd machine, but fortunately, the change set files can be verified pretty fast(a few minutes), so they can be share on CDN in a trustless manner, normal users should just download them from CDN and verify the correctness locally, should be much faster than extract by yourself.
-
-For rocksdb backend, `dump` command opens the db in readonly mode, it can run on live node's db, but goleveldb backend don't support this feature yet.
-
-#### Verify Change Sets
-
-```bash
-$ cronosd changeset verify data
-35b85a775ff51cbcc48537247eb786f98fc6a178531d48560126e00f545251be
-{"version":"189","storeInfos":[{"name":"acc","commitId":{"version":"189" ...
-```
-
-`verify` command will replay all the change sets and rebuild the target IAVL tree and output the app hash and commit info of the target version (defaults to latest version in the change sets), then user can manually check the app hash against the block headers.
-
-`verify` command takes several minutes and several gigabytes of ram to run, if ram usage is a problem, it can also run incrementally, you can export the snapshot for a middle version, then verify the remaining versions start from that snapshot:
-
-```bash
-$ cronosd changeset verify data --save-snapshot snapshot --target-version 3000000
-$ cronosd changeset verify data --load-snapshot snapshot
-```
-
-The format of change set files are documented [here](https://github.com/crypto-org-chain/cronos/tree/release/v1.0.x/versiondb/memiavl#change-set-file).
-
-### Build VersionDB
-
-To maximize the speed of initial data ingestion speed into rocksdb, we take advantage of the sst file writer feature to write out sst files first, then ingest them into final db, the sst files for each store can be written out in parallel. We also developed an external sorting algorithm to sort the data before writing the sst files, so the sst files don't have overlaps and can be ingested into the bottom-most level in final db.
-
-```bash
-$ cronosd changeset build-versiondb-sst ./data ./sst
-$ cronosd changeset ingest-versiondb-sst /home/.cronosd/data/versiondb sst/*.sst --move-files --maximum-version 189
-```
-
-User can control the peak ram usage by controlling the `--concurrency` and `--sorter-chunk-size`.
-
-With default parameters it can finish in around 12minutes for testnet archive node on our test node (8cores, peak RSS 2G).
-
-### Restore IAVL Tree
-
-When migrating an existing archive node to versiondb, it's recommended to rebuild the `application.db` from scratch to reclaim disk space faster, we provide a command to restore a single version of IAVL trees from memiavl snapshot.
-
-```bash
-$ # create memiavl snapshot
-$ cronosd changeset verify data --save-snapshot snapshot
-$ # restore application.db
-$ cronosd changeset restore-app-db snapshot application.db
-```
-
-Then replace the whole `application.db` in the node with the newly generated one.
-
-It only takes a few minutes to run on our testnet archive node, it only suppot generating rocksdb `application.db` right now, so please set `app-db-backend="rocksdb"` in `app.toml`.
-
-### Catch Up With IAVL Tree
-
-If an non-empty versiondb lags behind from the current `application.db`, the node will refuse to startup, in this case user can either sync versiondb to catch up with  `application.db`, or simply restore the  `application.db` with the correct version of snapshot. To catch up, you can follow the similar procedure as migrating from genesis, just passing the block range in change set dump command.
+  This takes only a few minutes to run on our testnet archive node. It currently supports generating only a RocksDB `application.db`, so set `app-db-backend="rocksdb"` in `app.toml`.                                                                                       
+  
+  ### Catch Up With IAVL Tree                                                                                                                                                                                                                                                
+                  
+  If a non-empty VersionDB lags behind the current `application.db`, the node will refuse to start. In this case you can either sync VersionDB to catch up with `application.db`, or restore `application.db` to the version matching VersionDB. To catch up, follow the same
+   procedure as migrating from genesis, but pass the relevant block range to the change set dump command.
