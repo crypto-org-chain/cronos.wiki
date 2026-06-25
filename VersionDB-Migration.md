@@ -23,7 +23,7 @@
                                                                                                                                                                                                                                                                              
   ## Configuration                                                                                                                                                                                                                                                           
                   
-  To enable VersionDB, add `true` under `versiondb.enable` in `config.toml`:   
+  To enable VersionDB, add `true` under `versiondb.enable` in `app.toml`:   
 
   ```toml                                                                                                                                                                                                                                                                    
   [versiondb]         
