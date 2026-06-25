@@ -23,16 +23,8 @@
                                                                                                                                                                                                                                                                              
   ## Configuration                                                                                                                                                                                                                                                           
                   
-  To enable VersionDB:
- 
- - add `versiondb` to the list of `store.streamers` in `app.toml`:                                                                                                                                                                                       
-                  
-  ```toml                                                                                                                                                                                                                                                                    
-  [store]         
-  streamers = ["versiondb"]                                                                                                                                                                                                                                                  
-  ```
+  To enable VersionDB, add `true` under `versiondb.enable` in `config.toml`:   
 
- - add `true` under `versiondb.enable` in `config.toml`:   
   ```toml                                                                                                                                                                                                                                                                    
   [versiondb]         
   enable = true                                                                                                                                                                                                                                                  
