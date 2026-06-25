@@ -23,12 +23,20 @@
                                                                                                                                                                                                                                                                              
   ## Configuration                                                                                                                                                                                                                                                           
                   
-  To enable VersionDB, add `versiondb` to the list of `store.streamers` in `app.toml`:                                                                                                                                                                                       
+  To enable VersionDB:
+ 
+ - add `versiondb` to the list of `store.streamers` in `app.toml`:                                                                                                                                                                                       
                   
   ```toml                                                                                                                                                                                                                                                                    
   [store]         
   streamers = ["versiondb"]                                                                                                                                                                                                                                                  
-  ```                                                                                                                                                                                                                                                                        
+  ```
+
+ - add `true` under `versiondb.enable` in config.toml:   
+  ```toml                                                                                                                                                                                                                                                                    
+  [versiondb]         
+  enable = true                                                                                                                                                                                                                                                  
+  ```                                                                                                                                                                                                                                                                   
                                                                                                                                                                                                                                                                              
   On startup, the node creates a `StreamingService` that subscribes to the latest state changes in real time and saves them to VersionDB. The DB instance is placed at `$NODE_HOME/data/versiondb`; the DB path is not currently customizable. The node will also switch the 
   gRPC query service's backing store from the IAVL tree to VersionDB. You should migrate the legacy state in advance to make the transition smooth; otherwise, gRPC queries will not see the legacy versions.
