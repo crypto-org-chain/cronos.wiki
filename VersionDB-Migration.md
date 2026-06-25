@@ -32,7 +32,7 @@
   streamers = ["versiondb"]                                                                                                                                                                                                                                                  
   ```
 
- - add `true` under `versiondb.enable` in config.toml:   
+ - add `true` under `versiondb.enable` in `config.toml`:   
   ```toml                                                                                                                                                                                                                                                                    
   [versiondb]         
   enable = true                                                                                                                                                                                                                                                  
